@@ -21,7 +21,7 @@ spec:
       containers:
         - name: mcp-annuaire
           # Image publiee par la CI sur GHCR. Rendre le package public sur GitHub, ou ajouter un imagePullSecret.
-          image: ghcr.io/<owner>/mcp-annuaire:main
+          image: ghcr.io/maeltheuliere/serveur-mcp-pour-donnees-parquet-s3:main
           imagePullPolicy: Always
           ports:
             - containerPort: 8000

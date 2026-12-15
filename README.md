@@ -103,16 +103,16 @@ Si le fichier doit rester privé, voir l'étape 3 bis.
 ### 2. Publier l'image
 
 Poussez le dépôt sur GitHub : `.github/workflows/main.yml` lance ruff + pytest puis publie
-`ghcr.io/<owner>/mcp-annuaire:main`. Rendez le package public (GitHub → Packages → Settings) ou ajoutez un
-`imagePullSecret` au Deployment.
+`ghcr.io/maeltheuliere/serveur-mcp-pour-donnees-parquet-s3:main`, l'image déjà indiquée dans
+`k8s/1_deployment.yaml`. Le dépôt étant privé, rendez le package public (page du package → *Package settings*
+→ *Change visibility*) ou ajoutez un `imagePullSecret` au Deployment.
 
 ### 3. Appliquer les manifestes
 
 Depuis un service SSPCloud ayant `kubectl` (ex. VSCode avec le rôle *admin* sur le namespace) :
 
 1. Dans `k8s/0_config.yaml`, renseigner `DATA_URI` et le host dans `ALLOWED_HOSTS`.
-2. Dans `k8s/1_deployment.yaml`, renseigner l'image.
-3. Dans `k8s/3_ingress.yaml`, choisir un sous-domaine libre de `lab.sspcloud.fr` (le même que `ALLOWED_HOSTS`).
+2. Dans `k8s/3_ingress.yaml`, choisir un sous-domaine libre de `lab.sspcloud.fr` (le même que `ALLOWED_HOSTS`).
 
 ```bash
 kubectl apply -f k8s/

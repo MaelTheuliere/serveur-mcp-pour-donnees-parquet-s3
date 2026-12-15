@@ -1,0 +1,26 @@
+# Expose le serveur sur https://mcp-annuaire.lab.sspcloud.fr/mcp
+# Le certificat wildcard *.lab.sspcloud.fr de l'ingress controller est utilise par defaut (pas de secretName).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mcp-annuaire
+  annotations:
+    # Les reponses MCP streamable-HTTP (SSE) ne doivent pas etre bufferisees ni coupees trop tot.
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - mcp-annuaire.lab.sspcloud.fr
+  rules:
+    - host: mcp-annuaire.lab.sspcloud.fr
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mcp-annuaire
+                port:
+                  number: 80

@@ -1,0 +1,44 @@
+[project]
+name = "mcpannuaire"
+version = "0.1.0"
+description = "Serveur MCP (non officiel) pour un annuaire statistique publie au format parquet sur S3"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=4.2,<5",
+    "duckdb>=1.4",
+    "pyarrow>=21",
+    "httpx>=0.28",
+    "pydantic-settings>=2.0",
+    "uvicorn>=0.30",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpannuaire"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1.0",
+    "ruff>=0.15",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+ignore = ["B904"]
+select = ["E", "F", "I", "B", "UP", "FBT003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastmcp.dependencies.Depends",
+    "fastmcp.dependencies.CurrentContext",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

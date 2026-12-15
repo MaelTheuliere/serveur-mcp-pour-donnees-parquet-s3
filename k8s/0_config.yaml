@@ -1,0 +1,31 @@
+# Configuration non secrete du serveur. Adapter DATA_URI et ALLOWED_HOSTS.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mcp-annuaire-config
+data:
+  # Fichier parquet sur MinIO SSPCloud. Sous <user>/diffusion/, l'objet est lisible publiquement :
+  # S3_ANONYMOUS=true suffit et aucun jeton (qui expire) n'est necessaire.
+  DATA_URI: "s3://<votre-user>/diffusion/annuaire/annuaire_sociodemographique_2025.parquet"
+  S3_ENDPOINT: "minio.lab.sspcloud.fr"
+  S3_ANONYMOUS: "true"
+  # Doit correspondre au host de l'Ingress (3_ingress.yaml).
+  ALLOWED_HOSTS: '["mcp-annuaire.lab.sspcloud.fr"]'
+  ALLOWED_ORIGINS: '[]'
+  # L'Ingress joint le pod depuis une IP de cluster variable : on croit X-Forwarded-For de tout pair,
+  # sinon le rate limiting voit tous les clients comme un seul. Le pod n'est joignable que via l'Ingress.
+  TRUSTED_PROXY_HOSTS: '["*"]'
+  ENABLE_SQL_TOOL: "true"
+  QUERY_TIMEOUT_SECONDS: "10"
+  LOG_LEVEL: "INFO"
+---
+# OPTIONNEL -- seulement si le fichier n'est PAS public (hors diffusion/). Mettre alors S3_ANONYMOUS="false".
+# Ne pas committer de vraies valeurs : creer plutot le secret en ligne de commande (voir README).
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: mcp-annuaire-s3
+# type: Opaque
+# stringData:
+#   AWS_ACCESS_KEY_ID: "..."
+#   AWS_SECRET_ACCESS_KEY: "..."

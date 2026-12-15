@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-annuaire
+  labels:
+    app: mcp-annuaire
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcp-annuaire
+  template:
+    metadata:
+      labels:
+        app: mcp-annuaire
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: mcp-annuaire
+          # Image publiee par la CI sur GHCR. Rendre le package public sur GitHub, ou ajouter un imagePullSecret.
+          image: ghcr.io/<owner>/mcp-annuaire:main
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: mcp-annuaire-config
+            # Decommenter si le fichier S3 est prive (secret cree comme indique dans le README).
+            # - secretRef:
+            #     name: mcp-annuaire-s3
+          # Le chargement du parquet a lieu au demarrage : le pod n'est pret qu'une fois les donnees en memoire.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"

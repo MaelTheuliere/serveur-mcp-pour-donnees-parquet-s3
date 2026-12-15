@@ -1,6 +1,6 @@
-# Expose le serveur sur https://mcp-annuaire.mtheulixre.lab.sspcloud.fr/mcp
-# Attention : un certificat wildcard *.lab.sspcloud.fr ne couvre qu'UN niveau de sous-domaine. Pour
-# mcp-annuaire.mtheulixre.lab.sspcloud.fr, verifier que l'ingress controller sert un certificat valide (sinon secretName).
+# Expose le serveur sur https://mcp-annuaire-mtheulixre.lab.sspcloud.fr/mcp
+# Le certificat wildcard *.lab.sspcloud.fr de l'ingress controller est utilise par defaut (pas de secretName).
+# Il ne couvre qu'UN niveau : garder un nom du type xxx.lab.sspcloud.fr, pas xxx.yyy.lab.sspcloud.fr.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -13,9 +13,9 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - mcp-annuaire.mtheulixre.lab.sspcloud.fr
+        - mcp-annuaire-mtheulixre.lab.sspcloud.fr
   rules:
-    - host: mcp-annuaire.mtheulixre.lab.sspcloud.fr
+    - host: mcp-annuaire-mtheulixre.lab.sspcloud.fr
       http:
         paths:
           - path: /

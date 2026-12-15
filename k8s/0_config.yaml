@@ -6,7 +6,7 @@ metadata:
 data:
   # Fichier parquet sur MinIO SSPCloud. Sous <user>/diffusion/, l'objet est lisible publiquement :
   # S3_ANONYMOUS=true suffit et aucun jeton (qui expire) n'est necessaire.
-  DATA_URI: "s3://<votre-user>/diffusion/annuaire/annuaire_sociodemographique_2025.parquet"
+  DATA_URI: "s3://mtheulixre/diffusion/annuaire/ANSADE_annuaire_sociodemographique_2025.parquet"
   S3_ENDPOINT: "minio.lab.sspcloud.fr"
   S3_ANONYMOUS: "true"
   # Doit correspondre au host de l'Ingress (3_ingress.yaml).

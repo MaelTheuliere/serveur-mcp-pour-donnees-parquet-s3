@@ -10,7 +10,7 @@ data:
   S3_ENDPOINT: "minio.lab.sspcloud.fr"
   S3_ANONYMOUS: "true"
   # Doit correspondre au host de l'Ingress (3_ingress.yaml).
-  ALLOWED_HOSTS: '["mcp-annuaire.lab.sspcloud.fr"]'
+  ALLOWED_HOSTS: '["mcp-annuaire.mtheulixre.lab.sspcloud.fr"]'
   ALLOWED_ORIGINS: '[]'
   # L'Ingress joint le pod depuis une IP de cluster variable : on croit X-Forwarded-For de tout pair,
   # sinon le rate limiting voit tous les clients comme un seul. Le pod n'est joignable que via l'Ingress.

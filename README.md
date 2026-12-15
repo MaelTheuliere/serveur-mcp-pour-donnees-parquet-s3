@@ -123,7 +123,7 @@ kubectl rollout status deployment/mcp-annuaire
 ```
 
 ```bash
-curl https://mcp-annuaire.lab.sspcloud.fr/health
+curl https://mcp-annuaire.mtheulixre.lab.sspcloud.fr/health
 ```
 
 ### 3 bis. Fichier privé
@@ -146,12 +146,12 @@ kubectl rollout restart deployment/mcp-annuaire
 
 ## Connecter un client MCP
 
-URL : `https://mcp-annuaire.lab.sspcloud.fr/mcp` (transport *streamable HTTP*).
+URL : `https://mcp-annuaire.mtheulixre.lab.sspcloud.fr/mcp` (transport *streamable HTTP*).
 
 Claude Code :
 
 ```bash
-claude mcp add --transport http annuaire https://mcp-annuaire.lab.sspcloud.fr/mcp
+claude mcp add --transport http annuaire https://mcp-annuaire.mtheulixre.lab.sspcloud.fr/mcp
 ```
 
 ## Structure
